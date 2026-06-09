@@ -1,0 +1,23 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.swp
+*.DS_Store
+
+## NuGet
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+
+## ASP.NET
+wwwroot/lib/
+
+## Secrets
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.key
