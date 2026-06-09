@@ -1,0 +1,68 @@
+@model ProjetoGS.Web.Models.CadastroViewModel
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="text-center mb-4">
+            <i class="bi bi-rocket-takeoff-fill" style="font-size: 2.5rem; color: #4fc3f7;"></i>
+            <h3 class="fw-bold mt-2" style="color: #4fc3f7;">Criar Conta</h3>
+        </div>
+
+        <div class="card">
+            <div class="card-header text-center py-3">
+                <h5 class="mb-0"><i class="bi bi-person-plus-fill me-2"></i>Novo Usuário</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Cadastro" method="post">
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger">
+                            <div asp-validation-summary="ModelOnly"></div>
+                        </div>
+                    }
+                    <div class="mb-3">
+                        <label asp-for="Nome" class="form-label text-muted small">Nome Completo</label>
+                        <input asp-for="Nome" class="form-control bg-dark text-white border-secondary" />
+                        <span asp-validation-for="Nome" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label text-muted small">E-mail</label>
+                        <input asp-for="Email" class="form-control bg-dark text-white border-secondary" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Senha" class="form-label text-muted small">Senha</label>
+                        <input asp-for="Senha" type="password" class="form-control bg-dark text-white border-secondary" />
+                        <span asp-validation-for="Senha" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ConfirmarSenha" class="form-label text-muted small">Confirmar Senha</label>
+                        <input asp-for="ConfirmarSenha" type="password" class="form-control bg-dark text-white border-secondary" />
+                        <span asp-validation-for="ConfirmarSenha" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Perfil" class="form-label text-muted small">Perfil</label>
+                        <select asp-for="Perfil" class="form-select bg-dark text-white border-secondary">
+                            <option value="Pesquisador">Pesquisador</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        <i class="bi bi-person-check-fill me-2"></i>Cadastrar
+                    </button>
+                </form>
+                <hr class="border-secondary my-3" />
+                <p class="text-center text-muted small mb-0">
+                    Já tem conta?
+                    <a asp-action="Login" style="color: #4fc3f7;">Fazer login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
